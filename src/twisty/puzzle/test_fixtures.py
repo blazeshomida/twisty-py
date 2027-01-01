@@ -1,6 +1,7 @@
 """Verify the portable, synthetic mathematics vectors through the public API."""
 
 import json
+from operator import methodcaller
 from pathlib import Path
 from typing import Literal, TypedDict
 
@@ -91,7 +92,7 @@ class InvalidTransformation(InvalidBase):
 class InvalidExponent(InvalidBase):
     kind: Literal["exponent"]
     # Intentionally invalid fixture values are decoded without normalization.
-    value: int
+    value: bool | float
 
 
 type InvalidCase = InvalidDomain | InvalidState | InvalidTransformation | InvalidExponent
@@ -172,4 +173,5 @@ def test_invalid_fixture(case: InvalidCase) -> None:
             case "transformation":
                 _transformation(domain, case["value"])
             case "exponent":
-                Transformation.identity(domain).pow(case["value"])
+                # Deliberately exercise the runtime boundary with invalid fixture types.
+                methodcaller("pow", case["value"])(Transformation.identity(domain))

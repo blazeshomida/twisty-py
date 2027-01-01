@@ -225,3 +225,12 @@ def test_large_cycle_order_without_expansion() -> None:
     assert transformation.pow(transformation.order()).is_identity()
     assert not transformation.pow(size).is_identity()
     assert transformation.inverse().apply(transformation.apply(State.identity(domain))) == State.identity(domain)
+
+
+def test_tuple_subclass_rejected_before_length() -> None:
+    class LengthProbe(tuple[int, ...]):
+        def __len__(self) -> int:
+            raise AssertionError("length must not be inspected before type validation")
+
+    with pytest.raises(TypeError, match="permutation must be a tuple"):
+        OrbitTransformation(LengthProbe((0,)), (0,))

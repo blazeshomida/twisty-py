@@ -1,17 +1,20 @@
 """Structural validation shared by state and transformation coordinates."""
 
 
-def validate_permutation(permutation: tuple[int, ...], size: int) -> None:
+def validate_permutation(permutation: tuple[int, ...]) -> int:
+    """Validate an exact tuple before inspecting it; return its slot count."""
     if type(permutation) is not tuple:
         raise TypeError("permutation must be a tuple")
-    if len(permutation) != size or size == 0:
-        raise ValueError("permutation length must equal a positive orbit size")
+    size = len(permutation)
+    if size == 0:
+        raise ValueError("permutation must be nonempty")
     if any(type(value) is not int for value in permutation):
         raise TypeError("permutation coordinates must be integers (not bool)")
     if any(not 0 <= value < size for value in permutation):
         raise ValueError("permutation coordinates out of range")
     if len(set(permutation)) != size:
         raise ValueError("permutation must be bijective")
+    return size
 
 
 def validate_orientation(orientation: tuple[int, ...], size: int) -> None:

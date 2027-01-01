@@ -65,3 +65,12 @@ def test_wrong_domain_type(domain: Domain) -> None:
         State(domain, ())
     with pytest.raises(TypeError):
         State.identity(domain)
+
+
+def test_tuple_subclass_rejected_before_length() -> None:
+    class LengthProbe(tuple[int, ...]):
+        def __len__(self) -> int:
+            raise AssertionError("length must not be inspected before type validation")
+
+    with pytest.raises(TypeError, match="permutation must be a tuple"):
+        OrbitState(LengthProbe((0,)), (0,))

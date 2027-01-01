@@ -14,8 +14,8 @@ class OrbitTransformation:
     orientation_delta: tuple[int, ...]
 
     def __post_init__(self) -> None:
-        validate_permutation(self.permutation, len(self.permutation))
-        validate_orientation(self.orientation_delta, len(self.permutation))
+        size = validate_permutation(self.permutation)
+        validate_orientation(self.orientation_delta, size)
 
 
 @dataclass(frozen=True, slots=True)

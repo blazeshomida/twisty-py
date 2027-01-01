@@ -12,8 +12,8 @@ class OrbitState:
     orientation: tuple[int, ...]
 
     def __post_init__(self) -> None:
-        validate_permutation(self.pieces, len(self.pieces))
-        validate_orientation(self.orientation, len(self.pieces))
+        size = validate_permutation(self.pieces)
+        validate_orientation(self.orientation, size)
 
 
 @dataclass(frozen=True, slots=True)

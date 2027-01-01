@@ -1,0 +1,31 @@
+(* Preliminary Twisty notation grammar, draft 0.1.
+   Lexical precedence and node boundaries: see notation.md.
+   EBNF terminals use double quotes; curly braces denote repetition. *)
+
+algorithm     = sequence ;
+sequence      = { horizontal | node } ;
+node          = comment | newline | pause | slice | layer_pair
+              | grouping | bracket | turn ;
+grouping      = "(" , sequence , ")" , repetition ;
+bracket       = "[" , sequence , ( "," | ":" ) , sequence , "]" , repetition ;
+layer_pair    = "(" , { horizontal } , signed_integer , { horizontal } ,
+                "," , { horizontal } , signed_integer , { horizontal } , ")" ;
+turn          = conventional | dial | double_sign ;
+conventional  = [ layers ] , family , repetition ;
+layers        = [ positive , "-" ] , positive ;
+dial          = family , unsigned , ( "+" | "-" ) ;
+double_sign   = family , ( "++" | "--" ) ;
+family        = family_char , { family_char } ;
+family_char   = "A" … "Z" | "a" … "z" | "_" ;
+repetition    = [ unsigned ] , [ prime ] ;
+prime         = "'" | "’" | "′" ;
+signed_integer = [ "+" | "-" ] , unsigned ;
+positive      = nonzero , { digit } ;
+unsigned      = "0" | positive ;
+nonzero       = "1" … "9" ;
+digit         = "0" | nonzero ;
+pause         = "." ;
+slice         = "/" ;
+comment       = "//" , { non_line_break } , ( newline | EOF ) ;
+newline       = CRLF | LF | CR ;
+horizontal    = SPACE | TAB ;

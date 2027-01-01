@@ -31,4 +31,4 @@ jobs:
       - run: uv run --locked pyright
       - run: uv run --locked pytest
       - run: uv build
-      - run: uv run --no-project --isolated --with dist/*.whl python -I -c 'import twisty.puzzle'
+      - run: uv run --no-project --isolated --with dist/*.whl python -I -c 'import twisty.puzzle; from twisty.notation import Algorithm; assert Algorithm.parse("[R,U]").action_count == 4'

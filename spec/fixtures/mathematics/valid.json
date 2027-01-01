@@ -1,0 +1,1656 @@
+{
+  "format": "twisty-mathematics-fixture-v0",
+  "records": [
+    {
+      "id": "orientation_only",
+      "domain": {
+        "coordinate_id": "fixture:orientation_only",
+        "orbits": [
+          {
+            "name": "orbit_0",
+            "num_pieces": 1,
+            "num_orientations": 7
+          }
+        ]
+      },
+      "a": [
+        {
+          "permutation": [
+            0
+          ],
+          "orientation_delta": [
+            3
+          ]
+        }
+      ],
+      "b": [
+        {
+          "permutation": [
+            0
+          ],
+          "orientation_delta": [
+            2
+          ]
+        }
+      ],
+      "state": [
+        {
+          "pieces": [
+            0
+          ],
+          "orientation": [
+            5
+          ]
+        }
+      ],
+      "expected": {
+        "applied": [
+          {
+            "pieces": [
+              0
+            ],
+            "orientation": [
+              1
+            ]
+          }
+        ],
+        "a_then_b": [
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              5
+            ]
+          }
+        ],
+        "b_then_a": [
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              5
+            ]
+          }
+        ],
+        "inverse": [
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              4
+            ]
+          }
+        ],
+        "order": "7",
+        "powers": [
+          {
+            "exponent": "-5",
+            "transformation": [
+              {
+                "permutation": [
+                  0
+                ],
+                "orientation_delta": [
+                  6
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "-1",
+            "transformation": [
+              {
+                "permutation": [
+                  0
+                ],
+                "orientation_delta": [
+                  4
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "0",
+            "transformation": [
+              {
+                "permutation": [
+                  0
+                ],
+                "orientation_delta": [
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "1",
+            "transformation": [
+              {
+                "permutation": [
+                  0
+                ],
+                "orientation_delta": [
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "2",
+            "transformation": [
+              {
+                "permutation": [
+                  0
+                ],
+                "orientation_delta": [
+                  6
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "7",
+            "transformation": [
+              {
+                "permutation": [
+                  0
+                ],
+                "orientation_delta": [
+                  0
+                ]
+              }
+            ]
+          }
+        ],
+        "composed_state": [
+          {
+            "pieces": [
+              0
+            ],
+            "orientation": [
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "permutation_only",
+      "domain": {
+        "coordinate_id": "fixture:permutation_only",
+        "orbits": [
+          {
+            "name": "orbit_0",
+            "num_pieces": 3,
+            "num_orientations": 1
+          }
+        ]
+      },
+      "a": [
+        {
+          "permutation": [
+            1,
+            2,
+            0
+          ],
+          "orientation_delta": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "b": [
+        {
+          "permutation": [
+            1,
+            0,
+            2
+          ],
+          "orientation_delta": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "state": [
+        {
+          "pieces": [
+            2,
+            0,
+            1
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "expected": {
+        "applied": [
+          {
+            "pieces": [
+              0,
+              1,
+              2
+            ],
+            "orientation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "a_then_b": [
+          {
+            "permutation": [
+              2,
+              1,
+              0
+            ],
+            "orientation_delta": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "b_then_a": [
+          {
+            "permutation": [
+              0,
+              2,
+              1
+            ],
+            "orientation_delta": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "inverse": [
+          {
+            "permutation": [
+              2,
+              0,
+              1
+            ],
+            "orientation_delta": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "order": "3",
+        "powers": [
+          {
+            "exponent": "-5",
+            "transformation": [
+              {
+                "permutation": [
+                  1,
+                  2,
+                  0
+                ],
+                "orientation_delta": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "-1",
+            "transformation": [
+              {
+                "permutation": [
+                  2,
+                  0,
+                  1
+                ],
+                "orientation_delta": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "0",
+            "transformation": [
+              {
+                "permutation": [
+                  0,
+                  1,
+                  2
+                ],
+                "orientation_delta": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "1",
+            "transformation": [
+              {
+                "permutation": [
+                  1,
+                  2,
+                  0
+                ],
+                "orientation_delta": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "2",
+            "transformation": [
+              {
+                "permutation": [
+                  2,
+                  0,
+                  1
+                ],
+                "orientation_delta": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "7",
+            "transformation": [
+              {
+                "permutation": [
+                  1,
+                  2,
+                  0
+                ],
+                "orientation_delta": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        ],
+        "composed_state": [
+          {
+            "pieces": [
+              1,
+              0,
+              2
+            ],
+            "orientation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mixed_noncommuting",
+      "domain": {
+        "coordinate_id": "fixture:mixed_noncommuting",
+        "orbits": [
+          {
+            "name": "orbit_0",
+            "num_pieces": 3,
+            "num_orientations": 3
+          }
+        ]
+      },
+      "a": [
+        {
+          "permutation": [
+            1,
+            2,
+            0
+          ],
+          "orientation_delta": [
+            2,
+            2,
+            0
+          ]
+        }
+      ],
+      "b": [
+        {
+          "permutation": [
+            1,
+            0,
+            2
+          ],
+          "orientation_delta": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "state": [
+        {
+          "pieces": [
+            1,
+            0,
+            2
+          ],
+          "orientation": [
+            1,
+            2,
+            0
+          ]
+        }
+      ],
+      "expected": {
+        "applied": [
+          {
+            "pieces": [
+              0,
+              2,
+              1
+            ],
+            "orientation": [
+              1,
+              2,
+              1
+            ]
+          }
+        ],
+        "a_then_b": [
+          {
+            "permutation": [
+              2,
+              1,
+              0
+            ],
+            "orientation_delta": [
+              2,
+              0,
+              2
+            ]
+          }
+        ],
+        "b_then_a": [
+          {
+            "permutation": [
+              0,
+              2,
+              1
+            ],
+            "orientation_delta": [
+              0,
+              1,
+              0
+            ]
+          }
+        ],
+        "inverse": [
+          {
+            "permutation": [
+              2,
+              0,
+              1
+            ],
+            "orientation_delta": [
+              0,
+              1,
+              1
+            ]
+          }
+        ],
+        "order": "9",
+        "powers": [
+          {
+            "exponent": "-5",
+            "transformation": [
+              {
+                "permutation": [
+                  1,
+                  2,
+                  0
+                ],
+                "orientation_delta": [
+                  0,
+                  0,
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "-1",
+            "transformation": [
+              {
+                "permutation": [
+                  2,
+                  0,
+                  1
+                ],
+                "orientation_delta": [
+                  0,
+                  1,
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "0",
+            "transformation": [
+              {
+                "permutation": [
+                  0,
+                  1,
+                  2
+                ],
+                "orientation_delta": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "1",
+            "transformation": [
+              {
+                "permutation": [
+                  1,
+                  2,
+                  0
+                ],
+                "orientation_delta": [
+                  2,
+                  2,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "2",
+            "transformation": [
+              {
+                "permutation": [
+                  2,
+                  0,
+                  1
+                ],
+                "orientation_delta": [
+                  1,
+                  2,
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "7",
+            "transformation": [
+              {
+                "permutation": [
+                  1,
+                  2,
+                  0
+                ],
+                "orientation_delta": [
+                  1,
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        ],
+        "composed_state": [
+          {
+            "pieces": [
+              2,
+              0,
+              1
+            ],
+            "orientation": [
+              2,
+              2,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "multiple_orbits",
+      "domain": {
+        "coordinate_id": "fixture:multiple_orbits",
+        "orbits": [
+          {
+            "name": "orbit_0",
+            "num_pieces": 3,
+            "num_orientations": 3
+          },
+          {
+            "name": "orbit_1",
+            "num_pieces": 1,
+            "num_orientations": 2
+          }
+        ]
+      },
+      "a": [
+        {
+          "permutation": [
+            1,
+            2,
+            0
+          ],
+          "orientation_delta": [
+            2,
+            2,
+            0
+          ]
+        },
+        {
+          "permutation": [
+            0
+          ],
+          "orientation_delta": [
+            1
+          ]
+        }
+      ],
+      "b": [
+        {
+          "permutation": [
+            1,
+            0,
+            2
+          ],
+          "orientation_delta": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "permutation": [
+            0
+          ],
+          "orientation_delta": [
+            0
+          ]
+        }
+      ],
+      "state": [
+        {
+          "pieces": [
+            1,
+            0,
+            2
+          ],
+          "orientation": [
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "orientation": [
+            1
+          ]
+        }
+      ],
+      "expected": {
+        "applied": [
+          {
+            "pieces": [
+              0,
+              2,
+              1
+            ],
+            "orientation": [
+              1,
+              2,
+              1
+            ]
+          },
+          {
+            "pieces": [
+              0
+            ],
+            "orientation": [
+              0
+            ]
+          }
+        ],
+        "a_then_b": [
+          {
+            "permutation": [
+              2,
+              1,
+              0
+            ],
+            "orientation_delta": [
+              2,
+              0,
+              2
+            ]
+          },
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              1
+            ]
+          }
+        ],
+        "b_then_a": [
+          {
+            "permutation": [
+              0,
+              2,
+              1
+            ],
+            "orientation_delta": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              1
+            ]
+          }
+        ],
+        "inverse": [
+          {
+            "permutation": [
+              2,
+              0,
+              1
+            ],
+            "orientation_delta": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              1
+            ]
+          }
+        ],
+        "order": "18",
+        "powers": [
+          {
+            "exponent": "-5",
+            "transformation": [
+              {
+                "permutation": [
+                  1,
+                  2,
+                  0
+                ],
+                "orientation_delta": [
+                  0,
+                  0,
+                  1
+                ]
+              },
+              {
+                "permutation": [
+                  0
+                ],
+                "orientation_delta": [
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "-1",
+            "transformation": [
+              {
+                "permutation": [
+                  2,
+                  0,
+                  1
+                ],
+                "orientation_delta": [
+                  0,
+                  1,
+                  1
+                ]
+              },
+              {
+                "permutation": [
+                  0
+                ],
+                "orientation_delta": [
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "0",
+            "transformation": [
+              {
+                "permutation": [
+                  0,
+                  1,
+                  2
+                ],
+                "orientation_delta": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "permutation": [
+                  0
+                ],
+                "orientation_delta": [
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "1",
+            "transformation": [
+              {
+                "permutation": [
+                  1,
+                  2,
+                  0
+                ],
+                "orientation_delta": [
+                  2,
+                  2,
+                  0
+                ]
+              },
+              {
+                "permutation": [
+                  0
+                ],
+                "orientation_delta": [
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "2",
+            "transformation": [
+              {
+                "permutation": [
+                  2,
+                  0,
+                  1
+                ],
+                "orientation_delta": [
+                  1,
+                  2,
+                  2
+                ]
+              },
+              {
+                "permutation": [
+                  0
+                ],
+                "orientation_delta": [
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "7",
+            "transformation": [
+              {
+                "permutation": [
+                  1,
+                  2,
+                  0
+                ],
+                "orientation_delta": [
+                  1,
+                  1,
+                  2
+                ]
+              },
+              {
+                "permutation": [
+                  0
+                ],
+                "orientation_delta": [
+                  1
+                ]
+              }
+            ]
+          }
+        ],
+        "composed_state": [
+          {
+            "pieces": [
+              2,
+              0,
+              1
+            ],
+            "orientation": [
+              2,
+              2,
+              0
+            ]
+          },
+          {
+            "pieces": [
+              0
+            ],
+            "orientation": [
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "identity_modulus",
+      "domain": {
+        "coordinate_id": "fixture:identity_modulus",
+        "orbits": [
+          {
+            "name": "orbit_0",
+            "num_pieces": 1,
+            "num_orientations": 1
+          }
+        ]
+      },
+      "a": [
+        {
+          "permutation": [
+            0
+          ],
+          "orientation_delta": [
+            0
+          ]
+        }
+      ],
+      "b": [
+        {
+          "permutation": [
+            0
+          ],
+          "orientation_delta": [
+            0
+          ]
+        }
+      ],
+      "state": [
+        {
+          "pieces": [
+            0
+          ],
+          "orientation": [
+            0
+          ]
+        }
+      ],
+      "expected": {
+        "applied": [
+          {
+            "pieces": [
+              0
+            ],
+            "orientation": [
+              0
+            ]
+          }
+        ],
+        "a_then_b": [
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              0
+            ]
+          }
+        ],
+        "b_then_a": [
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              0
+            ]
+          }
+        ],
+        "inverse": [
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              0
+            ]
+          }
+        ],
+        "order": "1",
+        "powers": [
+          {
+            "exponent": "-5",
+            "transformation": [
+              {
+                "permutation": [
+                  0
+                ],
+                "orientation_delta": [
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "-1",
+            "transformation": [
+              {
+                "permutation": [
+                  0
+                ],
+                "orientation_delta": [
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "0",
+            "transformation": [
+              {
+                "permutation": [
+                  0
+                ],
+                "orientation_delta": [
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "1",
+            "transformation": [
+              {
+                "permutation": [
+                  0
+                ],
+                "orientation_delta": [
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "2",
+            "transformation": [
+              {
+                "permutation": [
+                  0
+                ],
+                "orientation_delta": [
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "7",
+            "transformation": [
+              {
+                "permutation": [
+                  0
+                ],
+                "orientation_delta": [
+                  0
+                ]
+              }
+            ]
+          }
+        ],
+        "composed_state": [
+          {
+            "pieces": [
+              0
+            ],
+            "orientation": [
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "nonzero_cycle_sum",
+      "domain": {
+        "coordinate_id": "fixture:nonzero_cycle_sum",
+        "orbits": [
+          {
+            "name": "orbit_0",
+            "num_pieces": 4,
+            "num_orientations": 6
+          }
+        ]
+      },
+      "a": [
+        {
+          "permutation": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "orientation_delta": [
+            2,
+            3,
+            1,
+            3
+          ]
+        }
+      ],
+      "b": [
+        {
+          "permutation": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "orientation_delta": [
+            1,
+            0,
+            2,
+            0
+          ]
+        }
+      ],
+      "state": [
+        {
+          "pieces": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "orientation": [
+            5,
+            4,
+            3,
+            2
+          ]
+        }
+      ],
+      "expected": {
+        "applied": [
+          {
+            "pieces": [
+              2,
+              3,
+              0,
+              1
+            ],
+            "orientation": [
+              0,
+              2,
+              3,
+              0
+            ]
+          }
+        ],
+        "a_then_b": [
+          {
+            "permutation": [
+              1,
+              3,
+              0,
+              2
+            ],
+            "orientation_delta": [
+              3,
+              1,
+              5,
+              3
+            ]
+          }
+        ],
+        "b_then_a": [
+          {
+            "permutation": [
+              2,
+              0,
+              3,
+              1
+            ],
+            "orientation_delta": [
+              2,
+              4,
+              1,
+              5
+            ]
+          }
+        ],
+        "inverse": [
+          {
+            "permutation": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "orientation_delta": [
+              3,
+              4,
+              3,
+              5
+            ]
+          }
+        ],
+        "order": "12",
+        "powers": [
+          {
+            "exponent": "-5",
+            "transformation": [
+              {
+                "permutation": [
+                  1,
+                  0,
+                  3,
+                  2
+                ],
+                "orientation_delta": [
+                  5,
+                  0,
+                  1,
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "-1",
+            "transformation": [
+              {
+                "permutation": [
+                  1,
+                  0,
+                  3,
+                  2
+                ],
+                "orientation_delta": [
+                  3,
+                  4,
+                  3,
+                  5
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "0",
+            "transformation": [
+              {
+                "permutation": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "orientation_delta": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "1",
+            "transformation": [
+              {
+                "permutation": [
+                  1,
+                  0,
+                  3,
+                  2
+                ],
+                "orientation_delta": [
+                  2,
+                  3,
+                  1,
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "2",
+            "transformation": [
+              {
+                "permutation": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "orientation_delta": [
+                  5,
+                  5,
+                  4,
+                  4
+                ]
+              }
+            ]
+          },
+          {
+            "exponent": "7",
+            "transformation": [
+              {
+                "permutation": [
+                  1,
+                  0,
+                  3,
+                  2
+                ],
+                "orientation_delta": [
+                  5,
+                  0,
+                  1,
+                  3
+                ]
+              }
+            ]
+          }
+        ],
+        "composed_state": [
+          {
+            "pieces": [
+              2,
+              0,
+              3,
+              1
+            ],
+            "orientation": [
+              1,
+              3,
+              4,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "large_integer": {
+    "id": "large_order",
+    "domain": {
+      "coordinate_id": "fixture:large_order",
+      "orbits": [
+        {
+          "name": "orbit_0",
+          "num_pieces": 1,
+          "num_orientations": 1000000007
+        },
+        {
+          "name": "orbit_1",
+          "num_pieces": 1,
+          "num_orientations": 1000000009
+        },
+        {
+          "name": "orbit_2",
+          "num_pieces": 1,
+          "num_orientations": 1000000033
+        }
+      ]
+    },
+    "a": [
+      {
+        "permutation": [
+          0
+        ],
+        "orientation_delta": [
+          1
+        ]
+      },
+      {
+        "permutation": [
+          0
+        ],
+        "orientation_delta": [
+          1
+        ]
+      },
+      {
+        "permutation": [
+          0
+        ],
+        "orientation_delta": [
+          1
+        ]
+      }
+    ],
+    "order": "1000000049000000591000002079",
+    "powers": [
+      {
+        "exponent": "0",
+        "transformation": [
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              0
+            ]
+          },
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              0
+            ]
+          },
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "exponent": "1",
+        "transformation": [
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              1
+            ]
+          },
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              1
+            ]
+          },
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "exponent": "-1",
+        "transformation": [
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              1000000006
+            ]
+          },
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              1000000008
+            ]
+          },
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              1000000032
+            ]
+          }
+        ]
+      },
+      {
+        "exponent": "1000000049000000591000002079",
+        "transformation": [
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              0
+            ]
+          },
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              0
+            ]
+          },
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "exponent": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000123",
+        "transformation": [
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              226732833
+            ]
+          },
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              189406859
+            ]
+          },
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              541626570
+            ]
+          }
+        ]
+      },
+      {
+        "exponent": "-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000123",
+        "transformation": [
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              773267174
+            ]
+          },
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              810593150
+            ]
+          },
+          {
+            "permutation": [
+              0
+            ],
+            "orientation_delta": [
+              458373463
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

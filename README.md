@@ -1,10 +1,9 @@
 # twisty-py
 
-A typed Python library for modeling and studying twisty puzzles. The first
-implemented subsystem is `twisty.notation`: puzzle-independent
-parsing, formatting, symbolic inversion and lazy action traversal. The
-`twisty.puzzle` namespace remains a foundation placeholder. Public interfaces
-are provisional during initial development.
+A typed Python library for modeling and studying twisty puzzles. Implemented subsystems are
+`twisty.notation` (puzzle-independent parsing, formatting, symbolic inversion
+and lazy action traversal) and the `twisty.puzzle` mathematical kernel.
+Public interfaces are provisional during initial development.
 
 The project takes a top-down approach: implement useful puzzle operations first,
 then extract reusable mathematical primitives as their boundaries become clear.
@@ -28,6 +27,34 @@ for bounded stepwise traversal; eager expansion defaults to a 100,000-action
 limit. See the [draft notation specification](spec/notation.md) and
 [grammar](spec/notation.ebnf) for the supported dialect and limits.
 
+## Mathematical kernel
+
+```python
+from twisty.puzzle import Domain, Orbit, OrbitTransformation, State, Transformation
+
+domain = Domain("example:two-slots-v1", (Orbit("pieces", 2, 3),))
+initial = State.identity(domain)
+turn = Transformation(domain, (OrbitTransformation((1, 0), (1, 2)),))
+state = turn.apply(initial)
+assert state["pieces"].pieces == (1, 0)
+assert state["pieces"].orientation == (1, 2)
+assert turn.order() == 2
+assert turn.inverse().apply(state) == initial
+assert turn.then(turn).is_identity()
+```
+
+The kernel uses destination-indexed coordinates, with `a.then(b)` meaning
+apply a first, then b. Domains, exact labeled states and transformations are
+immutable, hashable and structurally validated. Identity coordinates need
+not be a puzzle's initial state. Structurally valid coordinates do not imply
+physical reachability, and an ambient transformation does not imply a
+mechanically legal move. No notation resolution, puzzle definitions or
+execution runtime is included. The kernel does not depend on notation.
+
+See the draft [domain](spec/domain.md), [state](spec/state.md), and
+[transformation](spec/transformation.md) specifications and the
+[portable fixtures](spec/fixtures/mathematics/README.md).
+
 ## Development
 
 Requires Python 3.14 and uv 0.13.15. There are no runtime dependencies.
@@ -39,7 +66,7 @@ uv run --locked ruff check
 uv run --locked pyright
 uv run --locked pytest
 uv build
-uv run --no-project --isolated --with dist/*.whl python -I -c 'import twisty.puzzle; from twisty.notation import Algorithm; assert Algorithm.parse("[R,U]").action_count == 4'
+uv run --no-project --isolated --with dist/*.whl python -I -c 'import sys; from twisty.puzzle import Domain, Orbit, State, Transformation; d = Domain("smoke", (Orbit("dial", 1, 12),)); assert "twisty.notation" not in sys.modules; assert Transformation.identity(d).apply(State.identity(d)) == State.identity(d); from twisty.notation import Algorithm; assert Algorithm.parse("[R,U]").action_count == 4'
 ```
 
 The wheel smoke check assumes a fresh build directory containing one wheel.

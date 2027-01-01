@@ -1,0 +1,170 @@
+{
+  "format": "twisty-mathematics-invalid-v0",
+  "domain": {
+    "coordinate_id": "invalid-fixture",
+    "orbits": [
+      {
+        "name": "a",
+        "num_pieces": 2,
+        "num_orientations": 3
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "duplicate_names",
+      "kind": "domain",
+      "value": {
+        "coordinate_id": "invalid-fixture",
+        "orbits": [
+          {
+            "name": "a",
+            "num_pieces": 2,
+            "num_orientations": 3
+          },
+          {
+            "name": "a",
+            "num_pieces": 2,
+            "num_orientations": 3
+          }
+        ]
+      },
+      "error": "ValueError"
+    },
+    {
+      "id": "bool_size",
+      "kind": "domain",
+      "value": {
+        "coordinate_id": "invalid-fixture",
+        "orbits": [
+          {
+            "name": "a",
+            "num_pieces": true,
+            "num_orientations": 3
+          }
+        ]
+      },
+      "error": "TypeError"
+    },
+    {
+      "id": "empty_domain",
+      "kind": "domain",
+      "value": {
+        "coordinate_id": "invalid-fixture",
+        "orbits": []
+      },
+      "error": "ValueError"
+    },
+    {
+      "id": "duplicate_piece",
+      "kind": "state",
+      "value": [
+        {
+          "pieces": [
+            0,
+            0
+          ],
+          "orientation": [
+            0,
+            0
+          ]
+        }
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "bool_orientation",
+      "kind": "state",
+      "value": [
+        {
+          "pieces": [
+            0,
+            1
+          ],
+          "orientation": [
+            true,
+            0
+          ]
+        }
+      ],
+      "error": "TypeError"
+    },
+    {
+      "id": "noncanonical_delta",
+      "kind": "transformation",
+      "value": [
+        {
+          "permutation": [
+            0,
+            1
+          ],
+          "orientation_delta": [
+            -1,
+            0
+          ]
+        }
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "modulus_delta",
+      "kind": "transformation",
+      "value": [
+        {
+          "permutation": [
+            0,
+            1
+          ],
+          "orientation_delta": [
+            3,
+            0
+          ]
+        }
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "length",
+      "kind": "transformation",
+      "value": [
+        {
+          "permutation": [
+            0,
+            1
+          ],
+          "orientation_delta": [
+            0
+          ]
+        }
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "bool_exponent",
+      "kind": "exponent",
+      "value": true,
+      "error": "TypeError"
+    },
+    {
+      "id": "fractional_exponent",
+      "kind": "exponent",
+      "value": 1.5,
+      "error": "TypeError"
+    },
+    {
+      "id": "coordinate_identity",
+      "kind": "compatibility",
+      "value": {
+        "coordinate_id": "other",
+        "orbits": [
+          {
+            "name": "a",
+            "num_pieces": 2,
+            "num_orientations": 3
+          }
+        ]
+      },
+      "error": "ValueError"
+    }
+  ]
+}

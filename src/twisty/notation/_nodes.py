@@ -59,30 +59,39 @@ class Algorithm:
     nodes: tuple[Node, ...] = ()
     _action_count: int = field(init=False, repr=False, compare=False)
     _depth: int = field(init=False, repr=False, compare=False)
+    _executable_nodes: tuple[Action | Structure, ...] = field(init=False, repr=False, compare=False)
 
     def __post_init__(self) -> None:
         _validate_nodes(self.nodes)
         count = 0
         depth = 0
+        executable_nodes: list[Action | Structure] = []
         for node in self.nodes:
             match node:
                 case Grouping(algorithm, amount):
-                    count += algorithm.action_count * abs(amount)
+                    node_count = algorithm.action_count * abs(amount)
                     depth = max(depth, algorithm._depth + 1)
                 case Commutator(a, b, amount):
-                    count += 2 * (a.action_count + b.action_count) * abs(amount)
+                    node_count = 2 * (a.action_count + b.action_count) * abs(amount)
                     depth = max(depth, a._depth + 1, b._depth + 1)
                 case Conjugate(a, b, amount):
-                    count += (2 * a.action_count + b.action_count) * abs(amount)
+                    node_count = (2 * a.action_count + b.action_count) * abs(amount)
                     depth = max(depth, a._depth + 1, b._depth + 1)
                 case Pause() | Newline() | LineComment():
-                    pass
+                    continue
                 case _:
-                    count += 1
+                    node_count = 1
+            count += node_count
+            if node_count:
+                executable_nodes.append(node)
         if depth > MAX_DEPTH:
             raise ValueError(f"algorithm nesting exceeds {MAX_DEPTH}")
         object.__setattr__(self, "_action_count", count)
         object.__setattr__(self, "_depth", depth)
+        # Keep the original AST intact; traverse only nodes with executable leaves.
+        # Preparing this view once avoids scanning annotations or dead repetitions
+        # on every visit to an otherwise executable subtree.
+        object.__setattr__(self, "_executable_nodes", tuple(executable_nodes))
 
     @classmethod
     def parse(cls, source: str) -> Algorithm:
@@ -105,7 +114,32 @@ class Algorithm:
         _validate_budget(max_actions)
         if max_actions is not None and self.action_count > max_actions:
             raise ExpansionLimitError(f"{self.action_count} actions exceed budget {max_actions}")
-        return _walk(self, backwards=False)
+        return self._walk(backwards=False)
+
+    def _walk(self, *, backwards: bool) -> Iterator[Action]:
+        # The prepared view excludes annotations and zero-action structures, but
+        # never expands repetitions. Empty operands still traverse as empty sequences.
+        nodes = reversed(self._executable_nodes) if backwards else iter(self._executable_nodes)
+        for node in nodes:
+            match node:
+                case Grouping(body, amount):
+                    for _ in range(abs(amount)):
+                        yield from body._walk(backwards=backwards != (amount < 0))
+                case Commutator(a, b, amount):
+                    if backwards != (amount < 0):
+                        a, b = b, a
+                    for _ in range(abs(amount)):
+                        yield from a._walk(backwards=False)
+                        yield from b._walk(backwards=False)
+                        yield from a._walk(backwards=True)
+                        yield from b._walk(backwards=True)
+                case Conjugate(a, b, amount):
+                    for _ in range(abs(amount)):
+                        yield from a._walk(backwards=False)
+                        yield from b._walk(backwards=backwards != (amount < 0))
+                        yield from a._walk(backwards=True)
+                case _:
+                    yield node.inverse() if backwards else node
 
     def expand(self, *, max_actions: int | None = _DEFAULT_EXPANSION_LIMIT) -> Algorithm:
         """Materialize executable leaves only. None explicitly removes the cap."""
@@ -223,35 +257,3 @@ def _inverse_node(node: Node) -> Node:
             return node
         case _:
             return node.inverse()
-
-
-def _walk(algorithm: Algorithm, *, backwards: bool) -> Iterator[Action]:
-    # Skip all-action-empty subtrees, including enormous repetitions of trivia.
-    if not algorithm.action_count:
-        return
-    nodes = reversed(algorithm.nodes) if backwards else iter(algorithm.nodes)
-    for node in nodes:
-        match node:
-            case Grouping(body, amount):
-                if body.action_count:
-                    for _ in range(abs(amount)):
-                        yield from _walk(body, backwards=backwards != (amount < 0))
-            case Commutator(a, b, amount):
-                if a.action_count or b.action_count:
-                    if backwards != (amount < 0):
-                        a, b = b, a
-                    for _ in range(abs(amount)):
-                        yield from _walk(a, backwards=False)
-                        yield from _walk(b, backwards=False)
-                        yield from _walk(a, backwards=True)
-                        yield from _walk(b, backwards=True)
-            case Conjugate(a, b, amount):
-                if a.action_count or b.action_count:
-                    for _ in range(abs(amount)):
-                        yield from _walk(a, backwards=False)
-                        yield from _walk(b, backwards=backwards != (amount < 0))
-                        yield from _walk(a, backwards=True)
-            case Pause() | Newline() | LineComment():
-                pass
-            case _:
-                yield node.inverse() if backwards else node

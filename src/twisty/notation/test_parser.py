@@ -28,12 +28,12 @@ _FIXTURES = Path(__file__).resolve().parents[3] / "spec" / "fixtures" / "notatio
 
 
 def _valid_cases() -> list[ValidCase]:
-    data: list[ValidCase] = json.loads((_FIXTURES / "valid.json").read_text())
+    data: list[ValidCase] = json.loads((_FIXTURES / "valid.json").read_text(encoding="utf-8"))
     return data
 
 
 def _invalid_cases() -> list[InvalidCase]:
-    data: list[InvalidCase] = json.loads((_FIXTURES / "invalid.json").read_text())
+    data: list[InvalidCase] = json.loads((_FIXTURES / "invalid.json").read_text(encoding="utf-8"))
     return data
 
 

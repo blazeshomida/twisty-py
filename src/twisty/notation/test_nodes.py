@@ -56,7 +56,7 @@ def _encode_node(node: Node) -> Json:
 
 def test_portable_ast_shapes() -> None:
     fixtures = Path(__file__).resolve().parents[3] / "spec" / "fixtures" / "notation" / "ast.json"
-    cases: list[dict[str, Json]] = json.loads(fixtures.read_text())
+    cases: list[dict[str, Json]] = json.loads(fixtures.read_text(encoding="utf-8"))
     for case in cases:
         source = case["source"]
         assert isinstance(source, str)

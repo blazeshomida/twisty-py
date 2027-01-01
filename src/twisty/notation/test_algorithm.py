@@ -1,4 +1,5 @@
 import tracemalloc
+from collections.abc import Iterator
 from itertools import islice
 
 import pytest
@@ -161,3 +162,92 @@ def test_ast_laws(algorithm: Algorithm) -> None:
     assert algorithm.expand(max_actions=None).nodes == expected
     assert algorithm.actions_equal(algorithm.expand(max_actions=None), max_actions=None)
     assert hash(algorithm) == hash(Algorithm.parse(str(algorithm)))
+
+
+class _CountingNodes(tuple[Node, ...]):
+    """Count visits to the original structural nodes, not elapsed time."""
+
+    visits: int = 0
+
+    def __iter__(self) -> Iterator[Node]:
+        for node in super().__iter__():
+            self.visits += 1
+            yield node
+
+    def __reversed__(self) -> Iterator[Node]:
+        for index in range(len(self) - 1, -1, -1):
+            self.visits += 1
+            yield self[index]
+
+
+@pytest.mark.parametrize("amount", [1000, -1000])
+def test_mixed_repetition_visits_structure_once(amount: int) -> None:
+    nodes = _CountingNodes((Pause(), Newline(), LineComment(" note")) * 100 + (Move("R"),))
+    body = Algorithm(nodes)
+    algorithm = body * amount
+    expected = (Move("R", 1 if amount > 0 else -1),) * abs(amount)
+
+    # Structural preparation may inspect the tuple once; iteration must not
+    # rescan its annotations on each repetition, in either direction.
+    nodes.visits = 0
+    assert tuple(algorithm.iter_actions()) == expected
+    assert nodes.visits <= len(nodes)
+
+    nodes.visits = 0
+    assert algorithm.expand().nodes == expected
+    assert nodes.visits <= len(nodes)
+
+    nodes.visits = 0
+    assert algorithm.actions_equal(Algorithm(expected))
+    assert nodes.visits <= len(nodes)
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "(. R // note\n U)5",
+        "(. R // note\n U)5'",
+        "((. R U)3' . F // nested\n)4",
+        "([R . // left\n, U . // right\n]2' . F)3",
+        "([R . // left\n: U . // right\n]2' . F)3",
+        "[. // empty operand\n, R]3",
+        "[R: . // empty operand\n]3'",
+        "[. // empty\n: (R)0]2147483647",
+        "(R0 . U)2",
+        "((R)0 . // ignored\n)2147483647",
+    ],
+)
+def test_mixed_structure_preserved(source: str) -> None:
+    algorithm = Algorithm.parse(source)
+    original = algorithm.nodes
+    canonical = str(algorithm)
+    original_hash = hash(algorithm)
+    # The eager oracle is for small sequences; zero-action huge repetitions
+    # are evaluated directly by the lazy iterator.
+    expected = _eager_oracle(algorithm) if algorithm.action_count else ()
+    assert len(expected) == algorithm.action_count
+    assert tuple(algorithm.iter_actions(max_actions=len(expected))) == expected
+    assert algorithm.expand(max_actions=len(expected)).nodes == expected
+    assert algorithm.actions_equal(Algorithm(expected), max_actions=len(expected))
+    assert tuple(algorithm.inverse().iter_actions()) == _reverse(expected)
+    assert algorithm.nodes is original
+    assert str(algorithm) == canonical
+    assert hash(algorithm) == original_hash
+    assert Algorithm.parse(canonical) == algorithm
+    if expected:
+        with pytest.raises(ExpansionLimitError):
+            algorithm.iter_actions(max_actions=len(expected) - 1)
+        with pytest.raises(ExpansionLimitError):
+            algorithm.expand(max_actions=len(expected) - 1)
+        with pytest.raises(ExpansionLimitError):
+            algorithm.actions_equal(Algorithm(expected), max_actions=len(expected) - 1)
+
+
+def test_large_mixed_nested_repetition_is_lazy() -> None:
+    algorithm = Algorithm.parse("((. R (U)0 // note\n)2147483647 . F)2147483647'")
+    assert algorithm.action_count == (2147483647 + 1) * 2147483647
+    assert tuple(islice(algorithm.iter_actions(), 4)) == (Move("F", -1),) + (Move("R", -1),) * 3
+    with pytest.raises(ExpansionLimitError):
+        algorithm.iter_actions(max_actions=100_000)
+    with pytest.raises(ExpansionLimitError):
+        algorithm.expand()

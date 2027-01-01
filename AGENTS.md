@@ -26,7 +26,7 @@
 | Build | `uv build` |
 
 For a clean build output, smoke-test the installed wheel:
-`uv run --no-project --isolated --with dist/*.whl python -I -c 'import twisty.puzzle'`.
+`uv run --no-project --isolated --with dist/*.whl python -I -c 'import twisty.puzzle; from twisty.notation import Algorithm; assert Algorithm.parse("[R,U]").action_count == 4'`.
 
 ## Working rules
 

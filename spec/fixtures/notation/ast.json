@@ -1,0 +1,17 @@
+[
+  {"source":"r 2-3Rw2' UR3+ R-- (1,-3)/","ast":{"nodes":[
+    {"type":"move","family":"r","amount":1,"inner_layer":null,"outer_layer":null},
+    {"type":"move","family":"Rw","amount":-2,"inner_layer":3,"outer_layer":2},
+    {"type":"dial_turn","family":"UR","amount":3},
+    {"type":"double_sign_turn","family":"R","direction":-1},
+    {"type":"layer_pair","top":1,"bottom":-3},
+    {"type":"slice"}
+  ]}},
+  {"source":"[R: [U,F]2] . // note\n\n","ast":{"nodes":[
+    {"type":"conjugate","a":{"nodes":[{"type":"move","family":"R","amount":1,"inner_layer":null,"outer_layer":null}]},
+    "b":{"nodes":[{"type":"commutator","a":{"nodes":[{"type":"move","family":"U","amount":1,"inner_layer":null,"outer_layer":null}]},
+    "b":{"nodes":[{"type":"move","family":"F","amount":1,"inner_layer":null,"outer_layer":null}]},"amount":2}]},"amount":1},
+    {"type":"pause"},{"type":"line_comment","text":" note"},{"type":"newline"}
+  ]}},
+  {"source":"(R)0","ast":{"nodes":[{"type":"grouping","algorithm":{"nodes":[{"type":"move","family":"R","amount":1,"inner_layer":null,"outer_layer":null}]},"amount":0}]}}
+]

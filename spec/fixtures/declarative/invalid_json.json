@@ -1,0 +1,16 @@
+[
+  {"name":"duplicate root field","source":"{\"id\":\"x\",\"id\":\"y\"}","code":"duplicate"},
+  {"name":"escaped duplicate key","source":"{\"x\":{\"a\":1,\"\\u0061\":2}}","code":"duplicate"},
+  {"name":"nonfinite NaN","source":"{\"a\":NaN}","code":"json"},
+  {"name":"nonfinite Infinity","source":"{\"a\":Infinity}","code":"json"},
+  {"name":"nonfinite negative Infinity","source":"{\"a\":-Infinity}","code":"json"},
+  {"name":"exponent number","source":"{\"a\":1e0}","code":"json"},
+  {"name":"fraction syntax","source":"{\"schema_version\":1,\"id\":\"mixed\",\"coordinate_id\":\"synthetic-mixed-v1\",\"orbits\":[{\"name\":\"pieces\",\"num_pieces\":2,\"num_orientations\":3},{\"name\":\"dial\",\"num_pieces\":1,\"num_orientations\":12}],\"initial_state\":[{\"orbit\":\"pieces\",\"pieces\":[1,0],\"orientation\":[1.0,1]},{\"orbit\":\"dial\",\"pieces\":[0],\"orientation\":[4]}],\"generators\":[{\"name\":\"turn\",\"transformation\":[{\"orbit\":\"pieces\",\"permutation\":[1,0],\"orientation_delta\":[1,2]},{\"orbit\":\"dial\",\"permutation\":[0],\"orientation_delta\":[0]}],\"policy\":{\"kind\":\"unconditional\"}},{\"name\":\"dial\",\"transformation\":[{\"orbit\":\"pieces\",\"permutation\":[0,1],\"orientation_delta\":[0,0]},{\"orbit\":\"dial\",\"permutation\":[0],\"orientation_delta\":[3]}],\"policy\":{\"kind\":\"unconditional\"}}],\"bindings\":[{\"action\":\"R\",\"generator\":\"turn\"},{\"action\":\"Rw\",\"generator\":\"turn\"},{\"action\":\"r\",\"generator\":\"turn\"},{\"action\":\"UR1+\",\"generator\":\"dial\"},{\"action\":\"D++\",\"generator\":\"dial\"}],\"attachments\":[],\"layer_pair\":null}","code":"json"},
+  {"name":"large exponent","source":"{\"a\":1e9999}","code":"json"},
+  {"name":"portable positive overflow","source":"{\"a\":2147483648}","code":"limit"},
+  {"name":"portable negative overflow","source":"{\"a\":-2147483648}","code":"limit"},
+  {"name":"trailing comma","source":"{\"a\":1,}","code":"json"},
+  {"name":"unpaired Unicode surrogate","source":"{\"a\":\"\\ud800\"}","code":"value"},
+  {"name":"nesting preflight","source":"[[[0]]]","limits":{"max_depth":2},"code":"limit"},
+  {"name":"byte preflight","source":"{}","limits":{"max_bytes":1},"code":"limit"}
+]

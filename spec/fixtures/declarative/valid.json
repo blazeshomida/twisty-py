@@ -1,0 +1,520 @@
+[
+  {
+    "name": "mixed",
+    "definition": {
+      "schema_version": 1,
+      "id": "mixed",
+      "coordinate_id": "synthetic-mixed-v1",
+      "orbits": [
+        {
+          "name": "pieces",
+          "num_pieces": 2,
+          "num_orientations": 3
+        },
+        {
+          "name": "dial",
+          "num_pieces": 1,
+          "num_orientations": 12
+        }
+      ],
+      "initial_state": [
+        {
+          "orbit": "pieces",
+          "pieces": [
+            1,
+            0
+          ],
+          "orientation": [
+            2,
+            1
+          ]
+        },
+        {
+          "orbit": "dial",
+          "pieces": [
+            0
+          ],
+          "orientation": [
+            4
+          ]
+        }
+      ],
+      "generators": [
+        {
+          "name": "turn",
+          "transformation": [
+            {
+              "orbit": "pieces",
+              "permutation": [
+                1,
+                0
+              ],
+              "orientation_delta": [
+                1,
+                2
+              ]
+            },
+            {
+              "orbit": "dial",
+              "permutation": [
+                0
+              ],
+              "orientation_delta": [
+                0
+              ]
+            }
+          ],
+          "policy": {
+            "kind": "unconditional"
+          }
+        },
+        {
+          "name": "dial",
+          "transformation": [
+            {
+              "orbit": "pieces",
+              "permutation": [
+                0,
+                1
+              ],
+              "orientation_delta": [
+                0,
+                0
+              ]
+            },
+            {
+              "orbit": "dial",
+              "permutation": [
+                0
+              ],
+              "orientation_delta": [
+                3
+              ]
+            }
+          ],
+          "policy": {
+            "kind": "unconditional"
+          }
+        }
+      ],
+      "bindings": [
+        {
+          "action": "R",
+          "generator": "turn"
+        },
+        {
+          "action": "Rw",
+          "generator": "turn"
+        },
+        {
+          "action": "r",
+          "generator": "turn"
+        },
+        {
+          "action": "UR1+",
+          "generator": "dial"
+        },
+        {
+          "action": "D++",
+          "generator": "dial"
+        }
+      ],
+      "attachments": [],
+      "layer_pair": null
+    },
+    "cases": [
+      {
+        "algorithm": "R",
+        "state": [
+          {
+            "orbit": "pieces",
+            "pieces": [
+              0,
+              1
+            ],
+            "orientation": [
+              2,
+              1
+            ]
+          },
+          {
+            "orbit": "dial",
+            "pieces": [
+              0
+            ],
+            "orientation": [
+              4
+            ]
+          }
+        ],
+        "order": 2
+      },
+      {
+        "algorithm": "r UR2+ D++",
+        "state": [
+          {
+            "orbit": "pieces",
+            "pieces": [
+              0,
+              1
+            ],
+            "orientation": [
+              2,
+              1
+            ]
+          },
+          {
+            "orbit": "dial",
+            "pieces": [
+              0
+            ],
+            "orientation": [
+              1
+            ]
+          }
+        ],
+        "order": 4
+      },
+      {
+        "algorithm": "[R,UR1+]",
+        "state": [
+          {
+            "orbit": "pieces",
+            "pieces": [
+              1,
+              0
+            ],
+            "orientation": [
+              2,
+              1
+            ]
+          },
+          {
+            "orbit": "dial",
+            "pieces": [
+              0
+            ],
+            "orientation": [
+              4
+            ]
+          }
+        ],
+        "order": 1
+      }
+    ]
+  },
+  {
+    "name": "attachment",
+    "definition": {
+      "schema_version": 1,
+      "id": "attached",
+      "coordinate_id": "synthetic-attached-v1",
+      "orbits": [
+        {
+          "name": "pieces",
+          "num_pieces": 4,
+          "num_orientations": 1
+        }
+      ],
+      "initial_state": [
+        {
+          "orbit": "pieces",
+          "pieces": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "orientation": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "generators": [
+        {
+          "name": "rotate",
+          "transformation": [
+            {
+              "orbit": "pieces",
+              "permutation": [
+                3,
+                0,
+                1,
+                2
+              ],
+              "orientation_delta": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "policy": {
+            "kind": "preserve_attachment_partition",
+            "moving_slots": [
+              [
+                "pieces",
+                0
+              ],
+              [
+                "pieces",
+                1
+              ],
+              [
+                "pieces",
+                2
+              ],
+              [
+                "pieces",
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "name": "swap",
+          "transformation": [
+            {
+              "orbit": "pieces",
+              "permutation": [
+                0,
+                2,
+                1,
+                3
+              ],
+              "orientation_delta": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "policy": {
+            "kind": "preserve_attachment_partition",
+            "moving_slots": [
+              [
+                "pieces",
+                1
+              ],
+              [
+                "pieces",
+                2
+              ]
+            ]
+          }
+        }
+      ],
+      "bindings": [
+        {
+          "action": "R",
+          "generator": "rotate"
+        },
+        {
+          "action": "/",
+          "generator": "swap"
+        }
+      ],
+      "attachments": [
+        [
+          [
+            "pieces",
+            0
+          ],
+          [
+            "pieces",
+            1
+          ]
+        ]
+      ],
+      "layer_pair": null
+    },
+    "cases": [
+      {
+        "algorithm": "/",
+        "blocked": true
+      },
+      {
+        "algorithm": "R /",
+        "state": [
+          {
+            "orbit": "pieces",
+            "pieces": [
+              3,
+              1,
+              0,
+              2
+            ],
+            "orientation": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "primitive_operations": 2
+      },
+      {
+        "algorithm": "R / / R'",
+        "state": [
+          {
+            "orbit": "pieces",
+            "pieces": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "orientation": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "primitive_operations": 4
+      }
+    ]
+  },
+  {
+    "name": "pair",
+    "definition": {
+      "schema_version": 1,
+      "id": "paired",
+      "coordinate_id": "synthetic-paired-v1",
+      "orbits": [
+        {
+          "name": "top",
+          "num_pieces": 1,
+          "num_orientations": 12
+        },
+        {
+          "name": "bottom",
+          "num_pieces": 1,
+          "num_orientations": 12
+        }
+      ],
+      "initial_state": [
+        {
+          "orbit": "top",
+          "pieces": [
+            0
+          ],
+          "orientation": [
+            0
+          ]
+        },
+        {
+          "orbit": "bottom",
+          "pieces": [
+            0
+          ],
+          "orientation": [
+            0
+          ]
+        }
+      ],
+      "generators": [
+        {
+          "name": "top",
+          "transformation": [
+            {
+              "orbit": "top",
+              "permutation": [
+                0
+              ],
+              "orientation_delta": [
+                1
+              ]
+            },
+            {
+              "orbit": "bottom",
+              "permutation": [
+                0
+              ],
+              "orientation_delta": [
+                0
+              ]
+            }
+          ],
+          "policy": {
+            "kind": "unconditional"
+          }
+        },
+        {
+          "name": "bottom",
+          "transformation": [
+            {
+              "orbit": "top",
+              "permutation": [
+                0
+              ],
+              "orientation_delta": [
+                0
+              ]
+            },
+            {
+              "orbit": "bottom",
+              "permutation": [
+                0
+              ],
+              "orientation_delta": [
+                1
+              ]
+            }
+          ],
+          "policy": {
+            "kind": "unconditional"
+          }
+        }
+      ],
+      "bindings": [
+        {
+          "action": "T1+",
+          "generator": "top"
+        },
+        {
+          "action": "B++",
+          "generator": "bottom"
+        }
+      ],
+      "attachments": [],
+      "layer_pair": [
+        "top",
+        "bottom"
+      ]
+    },
+    "cases": [
+      {
+        "algorithm": "(1,-3) T2+ B--",
+        "state": [
+          {
+            "orbit": "top",
+            "pieces": [
+              0
+            ],
+            "orientation": [
+              3
+            ]
+          },
+          {
+            "orbit": "bottom",
+            "pieces": [
+              0
+            ],
+            "orientation": [
+              8
+            ]
+          }
+        ],
+        "order": 12
+      }
+    ]
+  }
+]

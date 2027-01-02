@@ -21,7 +21,7 @@ Named construction receives records with name and typed orbit value, checks dupl
 missing/unknown names, and reorders according to domain order. Kernel validation enforces
 tuples, bijection, length and modulus. Detect duplicate serialized object keys before
 deserializing a mapping (new fixtures use array records so duplicates remain detectable).
-No JSON loader is part of the public API. The ordered tuple constructor necessarily
+The separate [declarative boundary](declarative.md) uses named rows. The ordered tuple constructor necessarily
 cannot detect swapped same-sized orbits. Do not use a Python hash as portable identity.
 
 See fixtures/runtime/README.md for independent synthetic conformance examples.

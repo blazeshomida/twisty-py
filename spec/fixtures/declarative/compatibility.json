@@ -1,0 +1,16 @@
+[
+  {
+    "name": "same coordinates, different puzzle",
+    "base": "mixed",
+    "id": "other",
+    "coordinate_id": "synthetic-mixed-v1",
+    "compatible": true
+  },
+  {
+    "name": "identical dimensions, different coordinates",
+    "base": "mixed",
+    "id": "mixed",
+    "coordinate_id": "synthetic-other-v1",
+    "compatible": false
+  }
+]

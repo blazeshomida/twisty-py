@@ -150,11 +150,30 @@ def _inspect_structure(algorithm: Algorithm, budget: ExecutionBudget, *, guarded
 
     def inspect(body: Algorithm) -> int:
         nonlocal nodes
+        if type(body) is not Algorithm or type(body.nodes) is not tuple:
+            raise TypeError("expected built-in Algorithm with tuple nodes")
         visits = 1
-        for node in body:
+        for node in body.nodes:
             nodes += 1
             if nodes > budget.max_nodes:
                 raise ExecutionLimitError("structure node budget exceeded")
+            # Notation permits subclasses; execution relies on the exact built-in
+            # AST and its cached executable traversal. Reject overrides even in
+            # skipped branches before compiling or walking any actions.
+            if type(node) not in (
+                Grouping,
+                Commutator,
+                Conjugate,
+                Pause,
+                Newline,
+                LineComment,
+                Move,
+                DialTurn,
+                DoubleSignTurn,
+                LayerPair,
+                Slash,
+            ):
+                raise TypeError("expected built-in notation node")
             match node:
                 case Grouping(child, amount):
                     check_amount(amount)
@@ -241,8 +260,14 @@ class Puzzle:
             return Algorithm.parse(action)
         if type(action) is Algorithm:
             return action
-        if not isinstance(action, (Move, DialTurn, DoubleSignTurn, Slash, LayerPair)):
-            raise TypeError("expected notation source, action or Algorithm")
+        if not (
+            type(action) is Move
+            or type(action) is DialTurn
+            or type(action) is DoubleSignTurn
+            or type(action) is Slash
+            or type(action) is LayerPair
+        ):
+            raise TypeError("expected notation source or built-in action or Algorithm")
         return Algorithm((action,))
 
     def _prepare(self, action: Input, budget: ExecutionBudget) -> tuple[Algorithm, _Work]:
@@ -281,7 +306,7 @@ class Puzzle:
             if not body.action_count:
                 return identity
             result: Transformation | None = None
-            for node in body:
+            for node in body.nodes:
                 match node:
                     case Grouping(child, amount):
                         if amount == 0 or not child.action_count:

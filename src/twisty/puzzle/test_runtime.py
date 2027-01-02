@@ -2,6 +2,7 @@
 
 import json
 import random
+from collections.abc import Iterator
 from dataclasses import FrozenInstanceError, replace
 from operator import methodcaller
 from pathlib import Path
@@ -11,7 +12,21 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from twisty.notation import Algorithm, DialTurn, DoubleSignTurn, Grouping, LayerPair, Move, ParseError, Slash
+from twisty.notation import (
+    Action,
+    Algorithm,
+    Commutator,
+    Conjugate,
+    DialTurn,
+    DoubleSignTurn,
+    Grouping,
+    LayerPair,
+    Move,
+    Node,
+    ParseError,
+    Pause,
+    Slash,
+)
 
 from . import (
     AttachmentGroup,
@@ -325,6 +340,149 @@ def test_static_compressed_and_mathematical_budget() -> None:
         body = Algorithm((Grouping(body), Grouping(body)))
     with pytest.raises(ExecutionLimitError, match="structure"):
         p.transformation(body, budget=ExecutionBudget(max_nodes=30))
+
+
+class _HiddenAlgorithm(Algorithm):
+    def __iter__(self) -> Iterator[Node]:
+        return iter(())
+
+
+class _ExtraActions(Algorithm):
+    def _walk(self, *, backwards: bool) -> Iterator[Action]:
+        return iter((Move("R", -1 if backwards else 1),) * 3)
+
+
+class _DerivedMove(Move):
+    pass
+
+
+class _DerivedGrouping(Grouping):
+    pass
+
+
+class _NodeTuple(tuple[Node, ...]):
+    pass
+
+
+@pytest.mark.parametrize(
+    "algorithm",
+    [
+        Algorithm((Grouping(_HiddenAlgorithm((Move("R"),) * 3)),)),
+        Algorithm((Grouping(_ExtraActions((Move("R"),))),)),
+        Algorithm((Grouping(_HiddenAlgorithm((Move("R"),)), 0),)),
+        Algorithm((Commutator(Algorithm((Move("R"),)), _HiddenAlgorithm((Pause(),))),)),
+        Algorithm((Conjugate(_ExtraActions((Move("R"),)), Algorithm((Move("R"),)), 0),)),
+        Algorithm((Grouping(Algorithm((_DerivedMove("R"),))),)),
+        Algorithm((_DerivedGrouping(Algorithm((Move("R"),))),)),
+        Algorithm((Grouping(Algorithm(_NodeTuple((Move("R"),)))),)),
+    ],
+)
+def test_reject_unsupported_nested_ast(algorithm: Algorithm) -> None:
+    for p in (cube(), bandaged()):
+        with pytest.raises(TypeError, match="built-in"):
+            p.execute(p.initial_state, algorithm)
+        with pytest.raises(TypeError, match="built-in"):
+            p.is_legal(p.initial_state, algorithm)
+    with pytest.raises(TypeError, match="built-in"):
+        cube().transformation(algorithm)
+
+
+def test_reject_ast_subclasses_at_budget_boundary() -> None:
+    hidden = _HiddenAlgorithm((Move("R"),) * 3)
+    algorithm = Algorithm((Grouping(hidden),))
+    assert len(tuple(algorithm.iter_actions())) == algorithm.action_count == 3
+    p = bandaged()
+    # Old preflight saw only the grouping, then guarded execution visited all three moves.
+    for budget in (ExecutionBudget(max_nodes=1), ExecutionBudget(max_visits=3)):
+        with pytest.raises(TypeError, match="built-in"):
+            p.execute(p.initial_state, algorithm, budget=budget)
+    algorithm = Algorithm((Grouping(_ExtraActions((Move("R"),))),))
+    assert algorithm.action_count == 1 and len(tuple(algorithm.iter_actions())) == 3
+    with pytest.raises(TypeError, match="built-in"):
+        p.execute(p.initial_state, algorithm, budget=ExecutionBudget(max_actions=1))
+
+
+def test_nested_builtin_ast_budget_boundaries() -> None:
+    algorithm = Algorithm(
+        (
+            Grouping(
+                Algorithm(
+                    (
+                        Commutator(
+                            Algorithm((Move("R"), Pause())),
+                            Algorithm((Move("R", 0),)),
+                            -1,
+                        ),
+                    )
+                ),
+                2,
+            ),
+        )
+    )
+    assert algorithm.action_count == 8
+    budget = ExecutionBudget(max_nodes=5, max_visits=22, max_actions=8, max_operations=4)
+    for p in (cube(), bandaged()):
+        result = p.execute(p.initial_state, algorithm, budget=budget)
+        assert result.state == result.transformation.apply(p.initial_state) == p.initial_state
+        assert result.symbolic_actions == 8
+        with pytest.raises(ExecutionLimitError, match="structure"):
+            p.execute(p.initial_state, algorithm, budget=replace(budget, max_nodes=4))
+    p = bandaged()
+    assert p.execute(p.initial_state, algorithm, budget=budget).primitive_operations == 4
+    for boundary, message in (
+        (replace(budget, max_visits=21), "visit"),
+        (replace(budget, max_actions=7), "expanded"),
+        (replace(budget, max_operations=3), "primitive"),
+    ):
+        with pytest.raises(ExecutionLimitError, match=message):
+            p.execute(p.initial_state, algorithm, budget=boundary)
+
+
+def test_reject_direct_action_subclass() -> None:
+    for p in (cube(), bandaged()):
+        with pytest.raises(TypeError, match="built-in"):
+            p.apply(p.initial_state, _DerivedMove("R"))
+
+
+@pytest.mark.parametrize(
+    ("coordinates", "error"),
+    [
+        ({("pieces", 0), ("pieces", 1)}, TypeError),
+        (frozenset({"pieces"}), TypeError),
+        (frozenset({("pieces",)}), TypeError),
+        (frozenset({(1, 0)}), TypeError),
+        (frozenset({("pieces", True)}), ValueError),
+        (frozenset({("pieces", 1.5)}), ValueError),
+        (frozenset({("pieces", -1)}), ValueError),
+        (frozenset({(" ", 0)}), ValueError),
+    ],
+)
+def test_standalone_attachment_record_validation(coordinates: object, error: type[Exception]) -> None:
+    for record_type in (AttachmentGroup, PreserveAttachmentPartition):
+        with pytest.raises(error):
+            methodcaller("__call__", coordinates)(record_type)
+
+
+def test_attachment_record_domain_boundary_and_hashability() -> None:
+    empty: frozenset[tuple[str, int]] = frozenset()
+    for members in (empty, frozenset({("pieces", 0)})):
+        with pytest.raises(ValueError, match="at least two"):
+            AttachmentGroup(members)
+    assert PreserveAttachmentPartition(frozenset()).moving_slots == frozenset()
+    group = AttachmentGroup(frozenset({("pieces", 0), ("pieces", 1)}))
+    policy = PreserveAttachmentPartition(frozenset({("pieces", 1), ("pieces", 2)}))
+    assert group in {group} and policy in {policy}
+    for record, field_name in ((group, "pieces"), (policy, "moving_slots")):
+        with pytest.raises(FrozenInstanceError):
+            setattr(record, field_name, frozenset())
+    d = bandaged().definition
+    with pytest.raises(ValueError, match="invalid coordinate"):
+        replace(d, attachments=(AttachmentGroup(frozenset({("pieces", 0), ("pieces", 4)})),))
+    with pytest.raises(KeyError, match="unknown"):
+        replace(d, attachments=(AttachmentGroup(frozenset({("pieces", 0), ("unknown", 0)})),))
+    g = replace(d.generators[1], policy=PreserveAttachmentPartition(frozenset({("pieces", 4)})))
+    with pytest.raises(ValueError, match="invalid coordinate"):
+        replace(d, generators=(d.generators[0], g))
 
 
 def test_large_modulus_budget() -> None:

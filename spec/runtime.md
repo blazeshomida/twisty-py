@@ -70,11 +70,15 @@ physical verifier is provided; the mathematical kernel is unchanged.
 
 ## Guarded operation boundaries
 
-AttachmentGroup is a frozenset of (orbit name, exact piece identity) pairs. A
-preserve_attachment_partition guard declares moving_slots, a binary set of (orbit, slot)
-coordinates. For every group, locate each piece in current exact state. Its moving
-membership must be uniform (all moving or all stationary); otherwise reject. A policy cannot be omitted or null. Attachment groups must have at least two
-valid distinct labeled coordinates; a definition with attachment groups must
+AttachmentGroup contains a frozenset of (orbit name, exact piece identity) pairs. A
+preserve_attachment_partition guard declares moving_slots, a frozenset of (orbit, slot)
+coordinates. Both record constructors require exact frozensets of exact two-element tuples
+with nonblank string orbit names and nonnegative integer (not boolean) indices.
+The group constructor requires at least two distinct members; an empty moving partition
+is permitted. Definition validates orbit existence and index bounds against its domain.
+For every group, locate each piece in current exact state. Its moving membership must
+be uniform (all moving or all stationary); otherwise reject. A policy cannot be omitted
+or null. A definition with attachment groups must
 declare at least one attachment-partition policy, and a partition policy requires
 nonempty attachment groups. Mixed guarded and explicitly unconditional operations
 are supported (for example paired layers). The declarer is responsible for the
@@ -87,6 +91,14 @@ state. For Square-1 add the equator singleton to the archived slash partition so
 orientation delta is covered; no attachment includes that slot. Layer-pair moves are
 explicitly declared free, based on the selected reachable wedge model, not a general
 proof that any disjoint pair is mechanically free.
+
+Programmatic runtime inputs support only the exact built-in Algorithm, action, structure,
+and annotation types, with exact tuple node storage. Unlike the notation constructor,
+runtime execution does not accept subclasses; preflight checks each nested sequence
+and node, including skipped subtrees, before static compilation or guarded traversal.
+A type violation raises TypeError (an earlier resource-budget rejection may take precedence).
+This preserves agreement with the built-in cached executable traversal without treating
+arbitrary Python object behavior as a supported extension or security boundary.
 
 Guarded traversal lazily expands symbolic leaves after action-count budget preflight.
 The merged notation iterator prepares an executable-only view at AST construction. Runtime preflights original structure and scheduled traversal visits without expanding; it then uses that iterator directly. Signed amount n

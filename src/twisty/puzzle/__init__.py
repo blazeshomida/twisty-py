@@ -7,6 +7,13 @@ from ._state import OrbitState, State
 from ._transformation import OrbitTransformation, Transformation
 
 if TYPE_CHECKING:
+    from ._declarative import (
+        DefinitionDataError,
+        DefinitionLimits,
+        definition_from_data,
+        definition_from_json,
+        definition_to_data,
+    )
     from ._definition import (
         AttachmentGroup,
         Binding,
@@ -30,6 +37,8 @@ __all__ = [
     "AttachmentGroup",
     "Binding",
     "Definition",
+    "DefinitionDataError",
+    "DefinitionLimits",
     "Domain",
     "ExecutionBudget",
     "ExecutionLimitError",
@@ -45,6 +54,9 @@ __all__ = [
     "State",
     "Transformation",
     "UnsupportedActionError",
+    "definition_from_data",
+    "definition_from_json",
+    "definition_to_data",
     "state_from_named",
     "transformation_from_named",
 ]
@@ -74,6 +86,23 @@ _RUNTIME_EXPORTS = frozenset(
 
 
 def __getattr__(name: str) -> object:
+    if name in (
+        "DefinitionDataError",
+        "DefinitionLimits",
+        "definition_from_data",
+        "definition_from_json",
+        "definition_to_data",
+    ):
+        from . import _declarative
+
+        declarative_exports: dict[str, object] = {
+            "DefinitionDataError": _declarative.DefinitionDataError,
+            "DefinitionLimits": _declarative.DefinitionLimits,
+            "definition_from_data": _declarative.definition_from_data,
+            "definition_from_json": _declarative.definition_from_json,
+            "definition_to_data": _declarative.definition_to_data,
+        }
+        return declarative_exports[name]
     # Lazy facade is an actual dependency boundary, not a kernel dependency on notation.
     if name in _DEFINITION_EXPORTS:
         from . import _definition

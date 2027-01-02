@@ -2,7 +2,7 @@
 
 A typed Python library for modeling and studying twisty puzzles. Implemented subsystems are
 `twisty.notation` (puzzle-independent parsing, formatting, symbolic inversion
-and lazy action traversal) and the `twisty.puzzle` mathematical kernel and execution runtime.
+and lazy action traversal) and the `twisty.puzzle` mathematical kernel, execution runtime and declarative construction.
 Public interfaces are provisional during initial development.
 
 The project takes a top-down approach: implement useful puzzle operations first,
@@ -100,7 +100,40 @@ action and operation indices. Both paths preserve input state on failure.
 Execution accepts compatible structurally valid states, not certified
 physically reachable ones. See the [draft runtime specification](spec/runtime.md)
 for policy semantics, supported notation, failure behavior and resource limits.
-No catalog, declarative loader or persistent control mechanics is included.
+No catalog or persistent control mechanics is included.
+
+## Declarative puzzle definitions
+
+Use the bounded declarative API to construct the very same immutable runtime
+definition from portable data. The draft [format and limits](spec/declarative.md)
+describe required fields, notation bindings, explicit policies and failure categories.
+
+```python
+import json
+
+from twisty.puzzle import Puzzle, definition_from_json, definition_to_data
+
+source = """{
+  "schema_version": 1, "id": "demo", "coordinate_id": "dial-v1",
+  "orbits": [{"name": "dial", "num_pieces": 1, "num_orientations": 12}],
+  "initial_state": [{"orbit": "dial", "pieces": [0], "orientation": [4]}],
+  "generators": [{
+    "name": "turn",
+    "transformation": [{"orbit": "dial", "permutation": [0], "orientation_delta": [1]}],
+    "policy": {"kind": "unconditional"}
+  }],
+  "bindings": [{"action": "R", "generator": "turn"}],
+  "attachments": [], "layer_pair": null
+}"""
+definition = definition_from_json(source)
+puzzle = Puzzle(definition)
+assert puzzle.apply(puzzle.initial_state, "R3")["dial"].orientation == (7,)
+assert definition_from_json(json.dumps(definition_to_data(definition))) == definition
+```
+
+For an already decoded dict/list tree, use `definition_from_data`; raw JSON is
+recommended when duplicate-key detection matters. There is no file or catalog
+API yet. Coordinate IDs and schema/API remain provisional.
 
 ## Development
 
@@ -113,7 +146,7 @@ uv run --locked ruff check
 uv run --locked pyright
 uv run --locked pytest
 uv build
-uv run --no-project --isolated --with dist/*.whl python -I -c 'import sys; from twisty.puzzle import Domain, Orbit, State, Transformation; d = Domain("smoke", (Orbit("dial", 1, 12),)); assert "twisty.notation" not in sys.modules; assert Transformation.identity(d).apply(State.identity(d)) == State.identity(d); from twisty.notation import Algorithm; assert Algorithm.parse("[R,U]").action_count == 4; from twisty.notation import Move; from twisty.puzzle import Binding, Definition, Generator, OrbitTransformation, Puzzle; s = State.identity(d); t = Transformation(d, (OrbitTransformation((0,), (1,)),)); p = Puzzle(Definition("smoke", d, s, (Generator("R", t, "unconditional"),), (Binding(Move("R"), "R"),))); assert p.execute(s, Algorithm.parse("(R)13")).state == t.apply(s)'
+uv run --no-project --isolated --with dist/*.whl python -I -c 'import sys; from twisty.puzzle import Domain, Orbit, State, Transformation; d = Domain("smoke", (Orbit("dial", 1, 12),)); assert "twisty.notation" not in sys.modules; assert Transformation.identity(d).apply(State.identity(d)) == State.identity(d); from twisty.notation import Algorithm; assert Algorithm.parse("[R,U]").action_count == 4; from twisty.notation import Move; from twisty.puzzle import Binding, Definition, Generator, OrbitTransformation, Puzzle; s = State.identity(d); t = Transformation(d, (OrbitTransformation((0,), (1,)),)); p = Puzzle(Definition("smoke", d, s, (Generator("R", t, "unconditional"),), (Binding(Move("R"), "R"),))); assert p.execute(s, Algorithm.parse("(R)13")).state == t.apply(s); import json; from twisty.puzzle import definition_from_json, definition_to_data; assert definition_from_json(json.dumps(definition_to_data(p.definition))) == p.definition'
 ```
 
 The wheel smoke check assumes a fresh build directory containing one wheel.

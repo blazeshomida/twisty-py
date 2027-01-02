@@ -45,14 +45,20 @@ def transformation_from_named(domain: Domain, records: tuple[tuple[str, OrbitTra
     return Transformation(domain, _ordered(domain, records))
 
 
-def _validate_coordinates(domain: Domain, coordinates: frozenset[PieceCoordinate]) -> None:
+def _validate_coordinate_structure(coordinates: frozenset[PieceCoordinate]) -> None:
     if type(coordinates) is not frozenset:
         raise TypeError("coordinates must be a frozenset")
     for coordinate in coordinates:
         if type(coordinate) is not tuple or len(coordinate) != 2 or type(coordinate[0]) is not str:
             raise TypeError("coordinates must be (orbit name, index) tuples")
         name, index = coordinate
-        if type(index) is not int or not 0 <= index < domain.orbits[domain.index(name)].num_pieces:
+        if not name.strip() or type(index) is not int or index < 0:
+            raise ValueError(f"invalid coordinate: {(name, index)}")
+
+
+def _validate_coordinate_bounds(domain: Domain, coordinates: frozenset[PieceCoordinate]) -> None:
+    for name, index in coordinates:
+        if index >= domain.orbits[domain.index(name)].num_pieces:
             raise ValueError(f"invalid coordinate: {(name, index)}")
 
 
@@ -62,12 +68,20 @@ class AttachmentGroup:
 
     pieces: frozenset[PieceCoordinate]
 
+    def __post_init__(self) -> None:
+        _validate_coordinate_structure(self.pieces)
+        if len(self.pieces) < 2:
+            raise ValueError("attachment group requires at least two pieces")
+
 
 @dataclass(frozen=True, slots=True)
 class PreserveAttachmentPartition:
     """A binary moving/stationary partition invariant under the operation."""
 
     moving_slots: frozenset[PieceCoordinate]
+
+    def __post_init__(self) -> None:
+        _validate_coordinate_structure(self.moving_slots)
 
     def allows(self, state: State, attachments: tuple[AttachmentGroup, ...]) -> bool:
         for group in attachments:
@@ -123,9 +137,7 @@ class Definition:
         for attachment in self.attachments:
             if type(attachment) is not AttachmentGroup:
                 raise TypeError("invalid attachment group")
-            _validate_coordinates(self.domain, attachment.pieces)
-            if len(attachment.pieces) < 2:
-                raise ValueError("attachment group requires at least two pieces")
+            _validate_coordinate_bounds(self.domain, attachment.pieces)
         for generator in self.generators:
             if type(generator) is not Generator:
                 raise TypeError("invalid generator")
@@ -141,7 +153,7 @@ class Definition:
                 if not self.attachments:
                     raise ValueError("attachment policy requires attachment groups")
                 slots = generator.policy.moving_slots
-                _validate_coordinates(self.domain, slots)
+                _validate_coordinate_bounds(self.domain, slots)
                 # The partition must cover all changed slots and be invariant as a set.
                 for orbit in self.domain.orbits:
                     t = generator.transformation[orbit.name]

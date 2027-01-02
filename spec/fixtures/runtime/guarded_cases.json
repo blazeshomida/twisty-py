@@ -1,0 +1,8 @@
+[
+  {"source": "", "outcome": "accepted", "pieces": [0,1,2,3], "orientation": [0,0,0,0], "actions": 0, "operations": 0},
+  {"source": "R U", "outcome": "accepted", "pieces": [3,1,0,2], "orientation": [1,0,1,0], "actions": 2, "operations": 2},
+  {"source": "R U U' R'", "outcome": "accepted", "pieces": [0,1,2,3], "orientation": [0,0,0,0], "actions": 4, "operations": 4},
+  {"source": "U U'", "outcome": "blocked", "action_index": 0, "operation_index": 0},
+  {"source": "R2 . U", "outcome": "blocked", "action_index": 1, "operation_index": 2},
+  {"source": "U Unknown", "outcome": "blocked", "action_index": 0, "operation_index": 0}
+]
